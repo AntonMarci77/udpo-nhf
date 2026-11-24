@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prednáška 8 - ÚDPO II NHF</title>
+<style>
+:root{--ink:#2d2a26;--muted:#7a7468;--paper:#f8f7f4;--line:#e0ddd6;--moss:#4a6741;--mossd:#3a5233;--mossl:#e8efe6;--gold:#9a7b2f;--goldl:#faf5e8;--navy:#3d5a80;--navyl:#e3edf7;--brick:#b34040;--brickl:#fce8e8;--white:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;font-size:16px}
+a{color:var(--moss)}
+header.top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header.top .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{width:34px;height:34px;border-radius:9px;background:var(--moss);color:#fff;display:grid;place-items:center;font-size:13px}
+.logo span{line-height:1.15}
+.logo small{display:block;color:var(--muted);font-size:11px}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.main a{padding:6px 11px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.main a:hover{background:var(--paper)}
+nav.main a.on{background:var(--mossl);color:var(--moss);font-weight:600}
+main.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.25rem;margin:34px 0 10px;color:var(--mossd)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+p.lead{font-size:1.08rem;color:#4a463f;margin:0 0 18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(45,42,38,.06)}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .15s}
+.tile:hover{border-color:var(--moss)}
+.tile h3{margin:0 0 4px;color:var(--moss)}
+.tile p{margin:0;color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--white)}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:var(--mossl);color:var(--mossd);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pp{background:var(--brickl);color:var(--brick)}
+.op{background:var(--navyl);color:var(--navy)}
+.ok{background:var(--mossl);color:var(--moss)}
+.note{background:var(--goldl);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.warn{background:var(--brickl);border-left:4px solid var(--brick);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.small{font-size:13px;color:var(--muted)}
+code,kbd{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.92em;background:#f1efe9;padding:1px 5px;border-radius:4px}
+.btn{display:inline-block;background:var(--moss);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600}
+.btn.sec{background:var(--white);color:var(--moss);border:1px solid var(--moss)}
+footer.bot{border-top:1px solid var(--line);color:var(--muted);font-size:12px;background:var(--white)}
+footer.bot .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;flex-wrap:wrap}
+.eq{font-size:1.25rem;text-align:center;padding:14px;background:var(--white);border:1px dashed var(--moss);border-radius:10px;margin:12px 0;font-weight:600;color:var(--mossd)}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+.toc a{display:block;padding:4px 0;text-decoration:none}
+
+main.wrap{max-width:none;padding:0}
+.deck{position:relative}
+.slide{display:none;min-height:calc(100vh - 58px);padding:38px 7vw 70px;background:var(--paper)}
+.slide.on{display:block}
+.slide h2{font-size:2rem;margin:0 0 18px;color:var(--mossd);border-bottom:3px solid var(--moss);padding-bottom:8px;display:inline-block}
+.slide h1{font-size:2.6rem;margin:60px 0 10px}
+.slide p,.slide li{font-size:1.25rem}
+.slide table{font-size:1.1rem}
+.slide .eq{font-size:1.6rem}
+.slide .k{font-size:1.5rem;font-weight:700;color:var(--mossd);background:var(--white);border:2px solid var(--moss);border-radius:12px;padding:16px 22px;text-align:center;margin:20px 0}
+.cols{display:grid;gap:24px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:1fr 1fr 1fr}}
+.box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.box h3{margin:0 0 8px;color:var(--moss);font-size:1.15rem}
+.ctl{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:14px;z-index:20}
+.ctl button{background:var(--moss);color:#fff;border:0;border-radius:7px;padding:6px 14px;font-size:14px;cursor:pointer}
+.ctl .n{font-variant-numeric:tabular-nums;color:var(--muted)}
+.ctl .bar{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.ctl .bar i{display:block;height:100%;background:var(--moss)}
+.sec-label{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4px}
+.big{font-size:3rem;font-weight:800;color:var(--moss);line-height:1.1}
+.q{background:var(--goldl);border-left:5px solid var(--gold);padding:12px 18px;border-radius:0 10px 10px 0;font-size:1.25rem;margin:16px 0}
+.hint{color:var(--muted);font-size:1rem}
+.tbl2 td.num{font-weight:600}
+.strike{text-decoration:line-through;color:var(--muted)}
+@media print{header.top,.ctl{display:none}.slide{display:block;page-break-after:always;min-height:0;padding:20px}.slide h1{margin-top:0}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><b>ÚD</b><span>Účtovníctvo a dane právnických osôb II<small>študenti NHF - zimný semester 2026/2027</small></span></a>
+<nav class="main"><a href="index.html">Úvod</a><a href="prednaska.html">Prednáška 1</a><a href="prednaska2.html">Prednáška 2</a><a href="prednaska3.html">Prednáška 3</a><a href="prednaska4.html">Prednáška 4</a><a href="prednaska5.html">Prednáška 5</a><a href="prednaska6.html">Prednáška 6</a><a href="prednaska7.html">Prednáška 7</a><a href="prednaska8.html" class=on>Prednáška 8</a><a href="md-d.html">MD a D</a><a href="tahak.html">Ťahák PP a OP</a><a href="zadania.html">Zadania</a><a href="dppo.html">Postup DPPO</a><a href="app.html">Aplikácia IUP 2 NHF</a></nav>
+</div></header>
+<main class="wrap">
+<div class="deck"><style>
+.rowmap td:first-child{font-weight:700;color:#3a5233;white-space:nowrap}
+.calc{background:#fff;border:1px solid #e0ddd6;border-radius:12px;padding:12px 16px}
+.calc label{display:grid;grid-template-columns:26px 1fr 120px;gap:8px;align-items:center;font-size:1rem;padding:5px 0;border-bottom:1px dashed #e0ddd6;cursor:pointer}
+.calc label .v{text-align:right;font-variant-numeric:tabular-nums;color:#7a7468}
+.res td{font-size:1rem}
+.res td.num{font-weight:700}
+.res tr.tot td{background:#e8efe6}
+.res tr.neg td{background:#e3edf7}
+.pair{display:grid;grid-template-columns:1fr 120px 1fr;gap:12px;align-items:center;max-width:980px}
+.pair .arr{text-align:center;font-weight:700;color:#9a7b2f}
+.pair .arr b{display:block;font-size:2.2rem;line-height:1}
+.cards{display:grid;gap:12px}
+@media(min-width:800px){.cards{grid-template-columns:1fr 1fr 1fr}}
+.card2{background:#fff;border:1px solid #e0ddd6;border-radius:12px;padding:14px 16px;cursor:pointer;min-height:150px}
+.card2 .a{display:none;margin-top:8px;color:#3a5233;font-weight:600}
+.card2.open{border-color:#4a6741;background:#e8efe6}
+.card2.open .a{display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:520px;font-size:1rem}
+.cal div{background:#fff;border:1px solid #e0ddd6;border-radius:6px;text-align:center;padding:8px 0}
+.cal .h{background:none;border:0;color:#7a7468;font-size:.85rem}
+.cal .x{background:#fce8e8;color:#b34040}
+.cal .ok{background:#4a6741;color:#fff;font-weight:700}
+</style>
+<section class="slide"><div class="sec-label">Prednáška 8 · 26. 11. 2026</div>
+<h1>DPH v praxi: od faktúry k tlačivu</h1>
+<p class="lead">Minule sme sa pri každom obchode pýtali: je to predmet dane, je oslobodený, kto platí daň? Dnes odpovede prenesieme tam, kde ich vidí daňový úrad - do štyroch tlačív.</p>
+<div class="cols"><div class="box"><h3>Raz</h3><ol><li><b>Žiadosť o registráciu</b> - keď firma prerastie hranicu obratu</li></ol></div>
+<div class="box"><h3>Každý mesiac alebo štvrťrok</h3><ol start="2"><li><b>Daňové priznanie k DPH</b> - súčty</li><li><b>Kontrolný výkaz</b> - faktúra po faktúre</li><li><b>Súhrnný výkaz</b> - odberatelia v iných štátoch EÚ</li></ol></div></div>
+<p class="hint">Ak cvičenia študujete samostatne: prejdite si prednášku a potom <a href="zadania.html#jaspis2">Zadanie 9 - JASPIS s. r. o., november 2026</a>. V prednáške je iná firma - filmové štúdio LUMEN FILM, ktoré poznáte z prednášky 7.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Najprv slovník</div>
+<h2>Osem pojmov na dnes</h2>
+<div class="cols c3">
+<div class="box"><h3>Obrat</h3><p>Predaje na Slovensku <b>bez DPH</b> za kalendárny rok. Oslobodené dodania a príležitostný predaj vlastného stroja či auta sa <b>nepočítajú</b>.</p></div>
+<div class="box"><h3>Platiteľ</h3><p>Firma s <b>IČ DPH</b> podľa § 4: pripočíta daň k cene, odvedie ju a z nákupov si daň odpočíta.</p></div>
+<div class="box"><h3>Daň na výstupe</h3><p>Daň z vlastných predajov a zo <b>samozdanenia</b>.</p></div>
+<div class="box"><h3>Odpočet</h3><p>Daň z nákupov, ktorú si platiteľ od štátu <b>vezme späť</b>.</p></div>
+<div class="box"><h3>Vlastná daňová povinnosť</h3><p>Výstup je väčší ako odpočet: rozdiel firma <b>platí</b>.</p></div>
+<div class="box"><h3>Nadmerný odpočet</h3><p>Odpočet je väčší ako výstup: štát rozdiel <b>vracia</b> alebo sa započíta.</p></div>
+<div class="box"><h3>Kontrolný výkaz (KV)</h3><p>Zoznam <b>faktúr</b> za obdobie. Úrad ich páruje medzi dodávateľom a odberateľom.</p></div>
+<div class="box"><h3>Súhrnný výkaz (SV)</h3><p>Zoznam <b>odberateľov z EÚ</b>, ktorým firma dodala bez slovenskej DPH.</p></div>
+<div class="box"><h3>eKasa</h3><p>Pokladnica online. Doklad z nej do <b>400 €</b> je zjednodušená faktúra.</p></div>
+</div></section>
+
+<section class="slide"><div class="sec-label">Časť A · Registrácia</div>
+<h2>Strižňa STRIH s. r. o. presiahne 50 000 €</h2>
+<p>Nová strižňa (fiktívna) do konca mája 2026 vyfakturovala 47 000 € bez DPH. V apríli predala svoje staré auto za 6 000 €. Dňa <b>3. 6. 2026</b> vyfakturuje strih reklamy za 5 000 €.</p>
+<div class="cols"><div class="box"><h3>Obrat</h3><p>47 000 + 5 000 = <b>52 000 €</b>. Auto sa nepočíta - je to príležitostný predaj vlastného majetku (§ 4 ods. 15).</p>
+<p>Obrat presiahol 50 000 € <b>3. 6. 2026</b>.</p></div>
+<div class="box"><h3>Žiadosť</h3><p>Do <b>piatich pracovných dní</b>: 4., 5., 8., 9., 10. 6. - posledný deň je <b>10. 6. 2026</b> (§ 4 ods. 2).</p>
+<p>Platiteľom bude od <b>1. 1. 2027</b>, ak do konca roka nepresiahne 62 500 € (§ 4 ods. 1 písm. a)).</p></div></div>
+<div class="cal"><div class="h">Po</div><div class="h">Ut</div><div class="h">St</div><div class="h">Št</div><div class="h">Pi</div><div class="h">So</div><div class="h">Ne</div>
+<div>1</div><div>2</div><div class="x">3</div><div>4</div><div>5</div><div class="h">6</div><div class="h">7</div>
+<div>8</div><div>9</div><div class="ok">10</div><div>11</div><div>12</div><div class="h">13</div><div class="h">14</div></div>
+<p class="hint">Deň presiahnutia sa do lehoty nepočíta (§ 27 ods. 2 daňového poriadku), víkend sa nepočíta, lebo lehota je v pracovných dňoch.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Časť A · Tlačivo REGDPv24</div>
+<h2>Čo sa v žiadosti vypĺňa</h2>
+<table><tr><th>Časť tlačiva</th><th>STRIH s. r. o.</th></tr>
+<tr><td>Typ podania</td><td>žiadosť o registráciu, právnická osoba, DIČ (IČ DPH ešte nemá)</td></tr>
+<tr><td>Druh dane</td><td>daň z pridanej hodnoty - tuzemská osoba</td></tr>
+<tr><td>Identifikácia</td><td>obchodné meno, právna forma (112 = s. r. o.), IČO, sídlo</td></tr>
+<tr><td>Oddiel VII</td><td>osoba oprávnená konať (konateľ)</td></tr>
+<tr><td>Príloha č. 1</td><td>registrácia podľa <b>§ 4 ods. 2</b>, dôvod <b>§ 4 ods. 1 písm. a)</b> - presiahnutie obratu <b>dňa 3. 6. 2026</b></td></tr>
+<tr><td>Dátum, vyhlásenie</td><td>deň podania, podpis</td></tr></table>
+<p>Tlačivo: <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/REG/form.589.html">REGDPv24 na portáli finančnej správy</a> - vyplniť a uložiť sa dá aj bez prihlásenia, podať až po prihlásení. Úrad zaregistruje a pridelí IČ DPH do <b>10 dní</b> (§ 4 ods. 4).</p>
+</section>
+
+<section class="slide"><div class="sec-label">Časť A · Dve odbočky</div>
+<h2>Keď firma rastie rýchlo - alebo chce byť platiteľom skôr</h2>
+<div class="cols"><div class="box" style="border-left:5px solid #b34040"><h3>Presiahne aj 62 500 €</h3><p>Ak by STRIH (bez ďalších faktúr od júna) 2. 12. 2026 vyfakturoval 12 000 €, obrat stúpne na 64 000 €. Platiteľom je <b>už touto faktúrou</b> - faktúra je s DPH (§ 4 ods. 1 písm. b)).</p><p>Keďže žiadosť už podal, túto skutočnosť <b>bezodkladne oznámi</b> (§ 4 ods. 5) - na tom istom tlačive.</p></div>
+<div class="box" style="border-left:5px solid #3d5a80"><h3>Chce byť platiteľom hneď</h3><p>Odberatelia strižne sú platitelia, DPH si odpočítajú. STRIH môže v žiadosti uviesť, že chce byť platiteľom <b>už faktúrou z 3. 6.</b> (§ 4 ods. 8 písm. a)).</p><p>Alebo to oznámi po doručení rozhodnutia - platiteľom je deň po oznámení (§ 4 ods. 8 písm. b)).</p></div></div>
+<div class="k">Hranica 50 000 €: žiadosť do 5 pracovných dní, platiteľ od 1. 1. · Hranica 62 500 €: platiteľ okamžite</div>
+</section>
+
+<section class="slide"><div class="sec-label">Časť B · Daňové priznanie</div>
+<h2>Priznanie je účet 343 na papieri</h2>
+<div class="cols"><div class="box"><h3>Daň na výstupe (strana D 343)</h3><ul><li>predaje na Slovensku podľa sadzieb</li><li>nadobudnutie tovaru z EÚ</li><li>služby od zahraničných firiem (samozdanenie)</li><li>dar vlastného tovaru, pri ktorom bola daň odpočítaná</li></ul></div>
+<div class="box"><h3>Odpočet (strana MD 343)</h3><ul><li>DPH z faktúr slovenských platiteľov</li><li>DPH z dokladov z eKasa</li><li>samozdanená daň (z EÚ a zo zahraničných služieb)</li></ul></div></div>
+<div class="eq">daň na výstupe − odpočet ± opravy = vlastná daňová povinnosť (alebo nadmerný odpočet)</div>
+<p>Podáva sa do <b>25 dní</b> po skončení mesiaca (štvrťroka) a v tej istej lehote sa daň platí (§ 78 ods. 1 a 2). Oslobodené predaje sa tiež uvádzajú - len bez dane.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Časť B · Tlačivo DPHv25</div>
+<h2>Mapa riadkov, ktoré potrebujete</h2>
+<table class="rowmap"><tr><th>Riadok</th><th>Čo do neho patrí</th></tr>
+<tr><td>01 až 04</td><td>predaje na Slovensku: 01/02 sadzba 19 %, 01a/02a sadzba 5 %, 03/04 sadzba 23 % (základ / daň)</td></tr>
+<tr><td>07, 08</td><td>nadobudnutie tovaru z iného štátu EÚ (23 %)</td></tr>
+<tr><td>09b, 10b</td><td>služby (a tovar) od zahraničných firiem, kde daň platí odberateľ (23 %)</td></tr>
+<tr><td>13, 14, 15</td><td>oslobodené dodania spolu; z toho tovar do EÚ; preprava a vývoz</td></tr>
+<tr><td>17</td><td>daň celkom (súčet daní na výstupe)</td></tr>
+<tr><td>18, 18a, 19</td><td>odpočet podľa sadzieb 19 %, 5 %, 23 % - vrátane samozdanenia</td></tr>
+<tr><td>20, 20a, 21</td><td>z toho odpočet z faktúr slovenských platiteľov</td></tr>
+<tr><td>24, 25</td><td>opravy základu dane a dane (dobropisy, ťarchopisy)</td></tr>
+<tr><td>32 / 33</td><td>vlastná daňová povinnosť / nadmerný odpočet</td></tr></table>
+<p class="hint">Zdroj: poučenie k tlačivu DPHv25 platnému od 1. 7. 2025. Tlačivo: <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.616.html">DPHv25</a>.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Časť B · LUMEN FILM s. r. o., október 2026</div>
+<h2>Vyskúšajte: čo sa stane s priznaním</h2>
+<div class="cols"><div class="calc"><label><input type="checkbox" data-k="l1" data-z="20000" data-t="out" checked><span>Faktúra slovenskej televízii za dokument <span class="small">· KV: A.1</span></span><span class="v">20 000 €</span></label><label><input type="checkbox" data-k="l2" data-z="1000" data-t="out" checked><span>Predaj DVD a plagátov v kine  eKasa (1 230 € s DPH) <span class="small">· KV: D.1</span></span><span class="v">1 000 €</span></label><label><input type="checkbox" data-k="l3" data-z="6000" data-t="sv" checked><span>Strih pre českú produkčnú firmu (služba firme v EÚ) <span class="small">· KV: SV kód 2</span></span><span class="v">6 000 €</span></label><label><input type="checkbox" data-k="l4" data-z="2000" data-t="eu" checked><span>Mikrofóny od rakúskeho platiteľa  tovar prišiel z Viedne <span class="small">· KV: B.1</span></span><span class="v">2 000 €</span></label><label><input type="checkbox" data-k="l5" data-z="1500" data-t="rc" checked><span>Prenájom kamery od nemeckej firmy na 3 mesiace <span class="small">· KV: B.1</span></span><span class="v">1 500 €</span></label><label><input type="checkbox" data-k="l6" data-z="3000" data-t="in" checked><span>Svetlá od slovenského platiteľa <span class="small">· KV: B.2</span></span><span class="v">3 000 €</span></label><label><input type="checkbox" data-k="l7" data-z="200" data-t="in" checked><span>Drobné nákupy  doklady z eKasa do 400 € <span class="small">· KV: B.3.1</span></span><span class="v">200 €</span></label><label><input type="checkbox" data-k="l8" data-z="30000" data-t="in" ><span>Nová kamera od slovenského platiteľa (zapnite) <span class="small">· KV: B.2</span></span><span class="v">30 000 €</span></label></div>
+<div><table class="res" id="res"></table><p class="small">Všetky sumy sú základy bez DPH, sadzba 23 %. Zapnite novú kameru a sledujte riadok 33.</p></div></div>
+<script>
+(function(){const box=document.currentScript.parentElement;const cb=[...box.querySelectorAll('input[type=checkbox]')];const out=box.querySelector('#res');
+const f=v=>v.toLocaleString('sk-SK',{minimumFractionDigits:2,maximumFractionDigits:2});
+function run(){let r03=0,r07=0,r09=0,r13=0,r21=0;cb.forEach(c=>{if(!c.checked)return;const z=+c.dataset.z,t=c.dataset.t;if(t==='out')r03+=z;if(t==='eu')r07+=z;if(t==='rc')r09+=z;if(t==='in')r21+=z*0.23;});
+const r04=r03*0.23,r08=r07*0.23,r10=r09*0.23,r17=r04+r08+r10,r19=r08+r10+r21,res=r17-r19;
+const R=[['03 / 04 predaje 23 %',f(r03)+' / '+f(r04)],['07 / 08 nadobudnutie z EÚ',f(r07)+' / '+f(r08)],['09b / 10b samozdanenie služby',f(r09)+' / '+f(r10)],['17 daň celkom',f(r17)],['19 odpočet 23 %',f(r19)],['21 z toho od slovenských platiteľov',f(r21)]];
+let h=R.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join('');
+h+= res>=0 ? `<tr class="tot"><td>32 vlastná daňová povinnosť</td><td class="num">${f(res)}</td></tr>` : `<tr class="neg"><td>33 nadmerný odpočet</td><td class="num">${f(-res)}</td></tr>`;
+out.innerHTML=h;}
+cb.forEach(c=>c.addEventListener('change',run));run();})();
+</script>
+<p class="hint">Strih pre českú firmu (6 000 €) v priznaní nie je vôbec: miesto dodania je v Česku a patrí len do súhrnného výkazu.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Časť B · Dve veci, na ktorých sa najčastejšie chybuje</div>
+<h2>Samozdanenie a nadmerný odpočet</h2>
+<div class="cols"><div class="box"><h3>Samozdanenie: dvakrát v priznaní</h3><p>Mikrofóny z Rakúska: daň 460 € je v <b>r. 08</b> (výstup) aj v <b>r. 19</b> (odpočet). V r. 21 nie je - tam patrí len daň z faktúr slovenských platiteľov.</p><p>Výsledok: firmu to nestojí nič, ale štát vidí, že tovar prišiel.</p></div>
+<div class="box"><h3>Nadmerný odpočet</h3><p>Ak je odpočet väčší ako daň, výsledok je v <b>r. 33</b>. Odpočíta sa od dane v ďalšom období, a ak to nejde, úrad ho vráti (§ 79 ods. 1).</p><p>Mesačnému platiteľovi s IČ DPH aspoň 12 mesiacov a bez nedoplatkov nad 1 000 € ho vráti do <b>30 dní</b> po lehote na podanie priznania (§ 79 ods. 2).</p></div></div>
+</section>
+
+<section class="slide"><div class="sec-label">Časť C · Kontrolný výkaz</div>
+<h2>Prečo nestačí priznanie</h2>
+<p>V priznaní sú len súčty. Kontrolný výkaz ukáže každú faktúru - a daňový úrad ich spáruje:</p>
+<div class="pair"><div class="box"><h3>Dodávateľ: svetlá s. r. o.</h3><p>KV časť <b>A.1</b>: faktúra 2026/88, odberateľ SK20..., základ 3 000, daň 690</p></div>
+<div class="arr"><b>⇄</b>musí sedieť</div>
+<div class="box"><h3>Odberateľ: LUMEN FILM</h3><p>KV časť <b>B.2</b>: faktúra 2026/88, dodávateľ SK20..., základ 3 000, odpočet 690</p></div></div>
+<div class="k">Kto si odpočíta daň, ktorú dodávateľ nepriznal, je vidieť hneď - preto KV vznikol (boj proti karuselovým podvodom).</div>
+<p>Podáva sa elektronicky v tej istej lehote ako priznanie (§ 78a ods. 1). Za chýbajúce alebo nesprávne údaje hrozí pokuta do <b>10 000 €</b>, pri opakovaní do 100 000 € (§ 78a ods. 15).</p>
+</section>
+
+<section class="slide"><div class="sec-label">Časť C · Tlačivo KVDPHv25</div>
+<h2>Kam patrí ktorý doklad</h2>
+<table><tr><th>Časť</th><th>Čo v nej je</th><th>LUMEN FILM, október</th></tr>
+<tr><td><b>A.1</b></td><td>vystavené faktúry s DPH</td><td>televízia</td></tr>
+<tr><td><b>A.2</b></td><td>vystavené faktúry s prenesením dane v tuzemsku (napr. šrot, mobilné telefóny od 5 000 €)</td><td>-</td></tr>
+<tr><td><b>B.1</b></td><td>prijaté faktúry, kde daň platí odberateľ (z EÚ, zo zahraničia)</td><td>mikrofóny z Rakúska, kamera z Nemecka</td></tr>
+<tr><td><b>B.2</b></td><td>prijaté faktúry od slovenských platiteľov s odpočtom</td><td>svetlá</td></tr>
+<tr><td><b>B.3.1</b></td><td>doklady z eKasa do 400 € - jedna súhrnná suma</td><td>drobné nákupy</td></tr>
+<tr><td><b>C.1 / C.2</b></td><td>opravné faktúry vystavené / prijaté</td><td>-</td></tr>
+<tr><td><b>D.1 / D.2</b></td><td>tržby z eKasa / iné dodania bez faktúry (napr. dar vlastného výrobku)</td><td>DVD a plagáty v kine</td></tr></table>
+<p class="hint">Oslobodené dodania, dodania do EÚ a vývoz v KV nie sú. Tlačivo: <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.607.html">KVDPHv25</a>.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Časť D · Súhrnný výkaz</div>
+<h2>Kto dostal tovar alebo službu bez slovenskej DPH</h2>
+<div class="cols"><div class="box"><h3>Kedy sa podáva (§ 80)</h3><ul><li>tovar do iného štátu EÚ firme s IČ DPH (oslobodené)</li><li>služba firme v inom štáte EÚ, kde daň platí odberateľ</li><li>premiestnenie vlastného tovaru, trojstranný obchod</li></ul><p>Za mesiac; ak tovary neprevýšia 50 000 € v štvrťroku ani v štyroch predchádzajúcich, môže za štvrťrok.</p></div>
+<div class="box"><h3>Čo sa uvádza</h3><p>Kód štátu, IČ DPH odberateľa <b>bez kódu štátu</b>, celkovú hodnotu v <b>celých eurách</b> a kód: prázdny pre tovar, <b>1</b> trojstranný obchod, <b>2</b> služby.</p><p>LUMEN FILM: CZ · číslo českej firmy · 6 000 · kód 2.</p></div></div>
+<p>Úrady v EÚ si súhrnné výkazy vymieňajú: český úrad vidí, že jeho firma prijala službu, z ktorej musí samozdaniť daň. Tlačivo: <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.471.html">SVDPHv20</a>.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Lehoty</div>
+<h2>25 dní - a kalendár</h2>
+<p>Priznanie, kontrolný výkaz, súhrnný výkaz aj platba: <b>do 25 dní</b> po skončení mesiaca (§ 78, § 78a, § 80 ods. 9).</p>
+<div class="cal"><div class="h">Po</div><div class="h">Ut</div><div class="h">St</div><div class="h">Št</div><div class="h">Pi</div><div class="h">So</div><div class="h">Ne</div>
+<div>21</div><div>22</div><div>23</div><div>24</div><div class="x">25</div><div class="x">26</div><div class="x">27</div>
+<div class="ok">28</div><div>29</div><div>30</div><div>31</div><div class="h"></div><div class="h"></div><div class="h"></div></div>
+<p>Za november 2026 by lehota uplynula 25. 12. - to je sviatok a potom je víkend. Posledným dňom lehoty je <b>pondelok 28. 12. 2026</b> (§ 27 ods. 4 daňového poriadku).</p>
+<div class="note">Pre lehoty platí vždy: ak koniec pripadne na sobotu, nedeľu alebo sviatok, posúva sa na najbližší pracovný deň.</div>
+</section>
+
+<section class="slide"><div class="sec-label">Na cvičení</div>
+<h2>Ako vyplniť tlačivo na portáli</h2>
+<div class="steps">
+<div class="s"><b class="row">otvoriť</b><span>Otvorte tlačivo z katalógu formulárov finančnej správy (odkazy sú pri každom slide aj v zadaní).</span><span class="v"></span></div>
+<div class="s"><b class="row">načítať</b><span>Načítajte pripravený súbor XML s hlavičkou (PR-10-...-import.xml) - ušetríte čas s IČ DPH a adresou.</span><span class="v"></span></div>
+<div class="s"><b class="row">vyplniť</b><span>Doplňte riadky, pri KV a SV pridajte riadky tabuľky.</span><span class="v"></span></div>
+<div class="s"><b class="row">skontrolovať</b><span>Formulár skontroluje povinné polia a súčty (r. 17, 32 v priznaní).</span><span class="v"></span></div>
+<div class="s hi"><b class="row">uložiť</b><span>Uložte ako XML. Na cvičení nič neodosielame - podanie je možné len po prihlásení za firmu.</span><span class="v"></span></div>
+</div></section>
+
+<section class="slide"><div class="sec-label">Overte sa</div><h2>Kam to patrí? Kliknite na kartu</h2><div class="cards"><div class="card2" onclick="this.classList.toggle('open')"><b>Faktúra slovenskej firme za služby s DPH 23 %</b><div class="a">priznanie r. 03 a 04 · KV A.1</div></div><div class="card2" onclick="this.classList.toggle('open')"><b>Tovar firme v Maďarsku s maďarským IČ DPH, preprava zo Slovenska</b><div class="a">priznanie r. 13 a 14 · súhrnný výkaz (bez kódu) · nie v KV</div></div><div class="card2" onclick="this.classList.toggle('open')"><b>Softvérová licencia od írskej firmy bez DPH</b><div class="a">priznanie r. 09b, 10b a 19 · KV B.1</div></div><div class="card2" onclick="this.classList.toggle('open')"><b>Benzín na čerpadle za 80 € s DPH, doklad z eKasa</b><div class="a">priznanie r. 19 a 21 · KV B.3.1</div></div><div class="card2" onclick="this.classList.toggle('open')"><b>Dobropis, ktorý firma vystavila slovenskému odberateľovi</b><div class="a">priznanie r. 24 a 25 · KV C.1</div></div><div class="card2" onclick="this.classList.toggle('open')"><b>Úrok z bežného účtu v banke</b><div class="a">nikde - nie je predmetom dane</div></div></div><p class="hint">Pri benzíne v praxi pozor: pri osobnom aute sa od roku 2026 odpočet DPH obmedzuje, ak sa auto nepoužíva výlučne na podnikanie. Tu ide len o to, kam doklad patrí.</p></section>
+
+<section class="slide"><div class="sec-label">Zhrnutie</div>
+<h2>Jedna faktúra - štyri miesta, kde sa môže objaviť</h2>
+<div class="cols"><div class="box"><h3>Postup pri každom doklade</h3><ol><li>Je to predmet dane? Ak nie, nikam.</li><li>Je oslobodený? Priznanie r. 13 (a SV, ak ide o EÚ).</li><li>Kto platí daň? Ja na výstupe, alebo ja ako odberateľ (samozdanenie), alebo platil dodávateľ a ja odpočítavam.</li><li>Je faktúra? KV časť A, B alebo C. Bez faktúry: D alebo B.3.</li></ol></div>
+<div class="box"><h3>Na cvičenie</h3><p><a href="zadania.html#jaspis2">Zadanie 9 - JASPIS s. r. o.</a>: registrácia dcérskej firmy, priznanie, kontrolný výkaz a súhrnný výkaz za november 2026.</p><p>Zákony: <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2004/222/20260101#paragraf-4">§ 4</a> · <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2004/222/20260101#paragraf-78">§ 78</a> · <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2004/222/20260101#paragraf-78a">§ 78a</a> · <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2004/222/20260101#paragraf-79">§ 79</a> · <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2004/222/20260101#paragraf-80">§ 80</a> ZDPH (znenie od 1. 1. 2026)</p></div></div>
+</section>
+</div>
+<div class="ctl"><button id="prev">◀</button><button id="next">▶</button><span class="n" id="n"></span><div class="bar"><i id="bar"></i></div><button id="all" style="background:var(--white);color:var(--moss);border:1px solid var(--moss)">Všetky slidy</button></div>
+<script>
+(function(){
+  const s=[...document.querySelectorAll('.slide')];let i=0;
+  const n=document.getElementById('n'),bar=document.getElementById('bar');
+  function show(k){i=Math.max(0,Math.min(s.length-1,k));s.forEach((x,j)=>x.classList.toggle('on',j===i));n.textContent=(i+1)+' / '+s.length;bar.style.width=((i+1)/s.length*100)+'%';history.replaceState(null,'','#'+(i+1));window.scrollTo(0,0);}
+  const h=parseInt((location.hash||'').slice(1),10);show(isNaN(h)?0:h-1);
+  document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1);}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}else if(e.key==='Home')show(0);else if(e.key==='End')show(s.length-1);});
+  document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('all').onclick=()=>{document.body.classList.toggle('all');s.forEach(x=>x.style.display=document.body.classList.contains('all')?'block':'');if(!document.body.classList.contains('all'))show(i);};
+  let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(d<0?i+1:i-1);tx=null;});
+})();
+</script>
+
+</main>
+<footer class="bot"><div class="in"><span>Ing. Anton Marci, PhD. - Katedra účtovníctva a audítorstva FHI EU v Bratislave - anton.marci@euba.sk</span><span>Zákony: <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2003/595/20260101">ZDP</a> · <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2004/222/20260101">ZDPH</a> · <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2002/431/20260101">zákon o účtovníctve</a> (slov-lex.sk, znenie od 1. 1. 2026)</span></div></footer>
+</body>
+</html>

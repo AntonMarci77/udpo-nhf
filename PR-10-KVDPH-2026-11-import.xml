@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<KVDPH_2025 xmlns="https://ekr.financnasprava.sk/Formulare/XSD/kv_dph_2025.xsd">
+  <Identifikacia>
+    <IcDphPlatitela>SK2120777333</IcDphPlatitela>
+    <Druh>R</Druh>
+    <Obdobie>
+      <Rok>2026</Rok>
+      <Mesiac>11</Mesiac>
+    </Obdobie>
+    <Nazov>JASPIS s. r. o.</Nazov>
+    <Stat>SK</Stat>
+    <Obec>Trnava</Obec>
+    <PSC>91701</PSC>
+    <Ulica>Priemyselná</Ulica>
+    <Cislo>12</Cislo>
+    <Tel/>
+    <Email/>
+  </Identifikacia>
+  <Transakcie>
+  </Transakcie>
+</KVDPH_2025>

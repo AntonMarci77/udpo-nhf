@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dokument>
+  <cast1>
+    <registracia>
+      <regCisla>
+        <DIC>2122741286</DIC>
+        <ICDPH />
+      </regCisla>
+      <typSubjektu>
+        <fyzickaOsoba>0</fyzickaOsoba>
+        <pravnickaOsoba>1</pravnickaOsoba>
+      </typSubjektu>
+      <typZiadosti>
+        <ziadostORegistraciu>0</ziadostORegistraciu>
+        <zrusenieRegistracie>0</zrusenieRegistracie>
+        <zmenaRegistracie>0</zmenaRegistracie>
+        <zmenaIdentifikacie>0</zmenaIdentifikacie>
+        <datumZmeny />
+      </typZiadosti>
+    </registracia>
+    <druhDane>
+      <danZPrijmov>
+        <prijmy>0</prijmy>
+        <ziskaniePovolenia>0</ziskaniePovolenia>
+        <zruseniePovolenia>0</zruseniePovolenia>
+      </danZPrijmov>
+      <danZPridanejHodnoty>
+        <pridanaHodnota>0</pridanaHodnota>
+        <osoba>0</osoba>
+        <skupina>
+          <skupina>0</skupina>
+          <pocetClenov />
+        </skupina>
+      </danZPridanejHodnoty>
+      <danZPoistenia>
+        <zPoistenia>0</zPoistenia>
+        <poistovatel>0</poistovatel>
+        <poistnik>0</poistnik>
+        <pravnickaOsobaPreuctovaneNaklady>0</pravnickaOsobaPreuctovaneNaklady>
+      </danZPoistenia>
+      <danZoSladenychNealkoholickychNapojov>
+        <zoSladenychNealkoholickychNapojov>0</zoSladenychNealkoholickychNapojov>
+        <platitel>0</platitel>
+        <platitelAno>0</platitelAno>
+        <platitelNie>0</platitelNie>
+        <exporter>0</exporter>
+        <idPrevadzkovatela />
+      </danZoSladenychNealkoholickychNapojov>
+    </druhDane>
+    <fyzickaOsoba>
+      <titulPred />
+      <meno />
+      <priezvisko />
+      <titulZa />
+      <ICO />
+      <RC />
+      <datumNarodenia />
+      <telefon />
+    </fyzickaOsoba>
+    <pravnickaOsoba>
+      <obchodneMeno1>JASPIS Ateliér s. r. o.</obchodneMeno1>
+      <obchodneMeno2 />
+      <obchodneMeno3 />
+      <obchodneMeno4 />
+      <pravnaForma>112</pravnaForma>
+      <ico>57412863</ico>
+    </pravnickaOsoba>
+    <adresa>
+      <ulica>Hornopotočná</ulica>
+      <cisloDomu>
+        <supisneCislo />
+        <orientacneCislo>18</orientacneCislo>
+      </cisloDomu>
+      <PSC>91701</PSC>
+      <obec>Trnava</obec>
+      <stat>
+        <statNazov />
+        <kodStatu />
+      </stat>
+    </adresa>
+    <prilohy>
+      <pocetPriloh />
+      <datum />
+      <podpisane>0</podpisane>
+    </prilohy>
+  </cast1>
+  <cast2>
+    <miestoPodnikania>0</miestoPodnikania>
+    <stalaPrevadzkaren>0</stalaPrevadzkaren>
+    <prevadzkaren>0</prevadzkaren>
+    <skutocneVedenie>0</skutocneVedenie>
+    <nazovMiesta />
+    <ulica />
+    <cisloDomu>
+      <supisneCislo />
+      <orientacneCislo />
+    </cisloDomu>
+    <PSC />
+    <obec />
+    <stalaPrevadzkarenDanovnika>
+      <prvaVeta>0</prvaVeta>
+      <prvaVetaClanok />
+      <prvaVetaOdsek />
+      <prvaVetaStat />
+      <piataVeta>0</piataVeta>
+      <piataVetaClanok />
+      <piataVetaOdsek />
+      <piataVetaStat />
+      <siestaVeta>0</siestaVeta>
+      <siestaVetaClanok />
+      <siestaVetaOdsek />
+      <siestaVetaStat />
+      <siedmaVeta>0</siedmaVeta>
+      <siedmaVetaClanok />
+      <siedmaVetaOdsek />
+      <siedmaVetaStat />
+      <zastupca />
+      <datumVzniku />
+    </stalaPrevadzkarenDanovnika>
+  </cast2>
+  <cast3>
+    <ICOZlozky />
+    <SID />
+    <nazovAUmiestenie />
+    <ulica />
+    <cisloDomu>
+      <supisneCislo />
+      <orientacneCislo />
+    </cisloDomu>
+    <PSC />
+    <obec />
+  </cast3>
+  <cast4>
+    <titulPred />
+    <meno />
+    <priezvisko />
+    <titulZa />
+    <ICO />
+    <rodneCislo />
+    <datumNarodenia />
+    <telefon />
+    <ulica />
+    <cisloDomu>
+      <supisneCislo />
+      <orientacneCislo />
+    </cisloDomu>
+    <PSC />
+    <obec />
+    <stat>
+      <statNazov />
+      <kodStatu />
+    </stat>
+  </cast4>
+  <cast6>
+    <ulica />
+    <cisloDomu>
+      <supisneCislo />
+      <orientacneCislo />
+    </cisloDomu>
+    <PSC />
+    <obec />
+    <stat>
+      <statNazov />
+      <kodStatu />
+    </stat>
+  </cast6>
+  <cast7>
+    <fyzickaOsoba>
+      <splnomocnenecFO>0</splnomocnenecFO>
+      <DIC />
+      <RC />
+      <meno />
+      <priezvisko />
+    </fyzickaOsoba>
+    <pravnickaOsoba>
+      <splnomocnenecPO>0</splnomocnenecPO>
+      <DIC />
+      <ICO />
+      <nazov1 />
+      <nazov2 />
+    </pravnickaOsoba>
+    <udaje>
+      <ulica />
+      <cisloDomu>
+        <supisneCislo />
+        <orientacneCislo />
+      </cisloDomu>
+      <PSC />
+      <obec />
+    </udaje>
+  </cast7>
+  <cast8>
+    <poznamky />
+  </cast8>
+  <priloha1>
+    <regPar4ods2>0</regPar4ods2>
+    <oznPar4ods5>0</oznPar4ods5>
+    <oznParagraf4odsek7>
+      <oznPar4ods7>0</oznPar4ods7>
+      <par4ods1pismA>0</par4ods1pismA>
+      <par4ods1pismAdatum />
+      <par4ods1pismAvylucne>0</par4ods1pismAvylucne>
+      <par4ods1pismB>0</par4ods1pismB>
+      <par4ods1pismBdatum />
+      <par4ods1pismBvylucne>0</par4ods1pismBvylucne>
+      <par4ods1pismC>0</par4ods1pismC>
+      <par4ods1pismCdatum />
+      <par4ods1pismD>0</par4ods1pismD>
+      <par4ods1pismDdatum />
+      <par4ods1pismE>0</par4ods1pismE>
+      <par4ods1pismEdatum />
+      <par4ods1pismF>0</par4ods1pismF>
+      <par4ods1pismFdatum />
+      <par4ods1pismG>0</par4ods1pismG>
+      <par4ods1pismGdatum />
+      <par4ods1pismH>0</par4ods1pismH>
+      <par4ods1pismHdatum />
+      <par4ods1pismI>0</par4ods1pismI>
+      <par4ods1pismIdatum />
+    </oznParagraf4odsek7>
+    <regPar4ods2par48cOds5>0</regPar4ods2par48cOds5>
+    <regPar4ods2par48cOds5datum />
+    <regPar4ods7par4Ods1>0</regPar4ods7par4Ods1>
+    <regPar4ods7par83ods2>0</regPar4ods7par83ods2>
+    <regPar4ods7par83ods2datum />
+    <oznPar4ods8parA>0</oznPar4ods8parA>
+    <oznPar4ods8parB>0</oznPar4ods8parB>
+    <regPar5ods3>0</regPar5ods3>
+    <regPar5ods3datum />
+    <regPar5ods3ex>0</regPar5ods3ex>
+    <regPar5ods3par48cOds5>0</regPar5ods3par48cOds5>
+    <regPar5ods3par48cOds5datum />
+    <regPar5ods4pismA>0</regPar5ods4pismA>
+    <regPar5ods4pismAdatum />
+    <regPar5ods4pismB>0</regPar5ods4pismB>
+    <regPar5ods4pismBdatum />
+    <regPar5ods4pismC>0</regPar5ods4pismC>
+    <regPar5ods4pismCdatum />
+    <regPar7ods1>0</regPar7ods1>
+    <regPar7ods2>0</regPar7ods2>
+    <regPar7a>0</regPar7a>
+    <oznPar4ods11par7>0</oznPar4ods11par7>
+    <oznPar4ods11par7a>0</oznPar4ods11par7a>
+    <oznZmenaPar6aOds1>0</oznZmenaPar6aOds1>
+    <oznZmenaPar6aOds1datum />
+    <oznZmenaPar6aOds2>0</oznZmenaPar6aOds2>
+    <oznZmenaPar6aOds2datum />
+  </priloha1>
+  <priloha2>
+    <registraciaClenaSkupiny>0</registraciaClenaSkupiny>
+    <zmenaRegistracieSkupiny>
+      <pristupeniaClena>0</pristupeniaClena>
+      <vystupeniaClena>0</vystupeniaClena>
+      <zanikClena>0</zanikClena>
+      <pristupenieNastupca>0</pristupenieNastupca>
+    </zmenaRegistracieSkupiny>
+    <clenSkupiny>
+      <clenICDPH />
+      <clenICO />
+      <secpr2ClenRC />
+      <clenObchMeno1 />
+      <clenObchMeno2 />
+      <clenObchMeno3 />
+    </clenSkupiny>
+    <sidlo>
+      <sidloUlica />
+      <sidloCisloDomu>
+        <supisneCislo />
+        <orientacneCislo />
+      </sidloCisloDomu>
+      <sidloPSC />
+      <sidloObec />
+      <sidloStat>
+        <statNazov />
+        <kodStatu />
+      </sidloStat>
+      <sidloTel />
+    </sidlo>
+    <adresaPodnikania>
+      <adresaUlica />
+      <adresaCisloDomu>
+        <supisneCislo />
+        <orientacneCislo />
+      </adresaCisloDomu>
+      <adresaPSC />
+      <adresaObec />
+      <adresaTel />
+    </adresaPodnikania>
+    <zastupca>
+      <zastupcaMeno />
+      <zastupcaPriezvisko />
+      <zastupcaRC />
+      <zastupcaDatumNarodenia />
+      <zastupcaUlica />
+      <zastupcaCisloDomu>
+        <supisneCislo />
+        <orientacneCislo />
+      </zastupcaCisloDomu>
+      <zastupcaPSC />
+      <zastupcaObec />
+      <zastupcaStat>
+        <statNazov />
+        <kodStatu />
+      </zastupcaStat>
+    </zastupca>
+    <potvrdenie>
+      <potvrdenieDatum />
+      <potvrdeniePodpis>0</potvrdeniePodpis>
+    </potvrdenie>
+  </priloha2>
+</dokument>
