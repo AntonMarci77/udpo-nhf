@@ -1,0 +1,10 @@
+{
+  "name": "udpo-nhf",
+  "private": true,
+  "type": "module",
+  "description": "Statická stránka ÚDPO II NHF + dve funkcie na odovzdávanie riešení (priečinok api/). Build nie je potrebný.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
