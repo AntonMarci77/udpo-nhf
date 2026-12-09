@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prednáška 10 - ÚDPO II NHF</title>
+<style>
+:root{--ink:#2d2a26;--muted:#7a7468;--paper:#f8f7f4;--line:#e0ddd6;--moss:#4a6741;--mossd:#3a5233;--mossl:#e8efe6;--gold:#9a7b2f;--goldl:#faf5e8;--navy:#3d5a80;--navyl:#e3edf7;--brick:#b34040;--brickl:#fce8e8;--white:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;font-size:16px}
+a{color:var(--moss)}
+header.top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header.top .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{width:34px;height:34px;border-radius:9px;background:var(--moss);color:#fff;display:grid;place-items:center;font-size:13px}
+.logo span{line-height:1.15}
+.logo small{display:block;color:var(--muted);font-size:11px}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.main a{padding:6px 11px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.main a:hover{background:var(--paper)}
+nav.main a.on{background:var(--mossl);color:var(--moss);font-weight:600}
+main.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.25rem;margin:34px 0 10px;color:var(--mossd)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+p.lead{font-size:1.08rem;color:#4a463f;margin:0 0 18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(45,42,38,.06)}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .15s}
+.tile:hover{border-color:var(--moss)}
+.tile h3{margin:0 0 4px;color:var(--moss)}
+.tile p{margin:0;color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--white)}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:var(--mossl);color:var(--mossd);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pp{background:var(--brickl);color:var(--brick)}
+.op{background:var(--navyl);color:var(--navy)}
+.ok{background:var(--mossl);color:var(--moss)}
+.note{background:var(--goldl);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.warn{background:var(--brickl);border-left:4px solid var(--brick);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.small{font-size:13px;color:var(--muted)}
+code,kbd{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.92em;background:#f1efe9;padding:1px 5px;border-radius:4px}
+.btn{display:inline-block;background:var(--moss);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600}
+.btn.sec{background:var(--white);color:var(--moss);border:1px solid var(--moss)}
+footer.bot{border-top:1px solid var(--line);color:var(--muted);font-size:12px;background:var(--white)}
+footer.bot .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;flex-wrap:wrap}
+.eq{font-size:1.25rem;text-align:center;padding:14px;background:var(--white);border:1px dashed var(--moss);border-radius:10px;margin:12px 0;font-weight:600;color:var(--mossd)}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+.toc a{display:block;padding:4px 0;text-decoration:none}
+
+main.wrap{max-width:none;padding:0}
+.deck{position:relative}
+.slide{display:none;min-height:calc(100vh - 58px);padding:38px 7vw 70px;background:var(--paper)}
+.slide.on{display:block}
+.slide h2{font-size:2rem;margin:0 0 18px;color:var(--mossd);border-bottom:3px solid var(--moss);padding-bottom:8px;display:inline-block}
+.slide h1{font-size:2.6rem;margin:60px 0 10px}
+.slide p,.slide li{font-size:1.25rem}
+.slide table{font-size:1.1rem}
+.slide .eq{font-size:1.6rem}
+.slide .k{font-size:1.5rem;font-weight:700;color:var(--mossd);background:var(--white);border:2px solid var(--moss);border-radius:12px;padding:16px 22px;text-align:center;margin:20px 0}
+.cols{display:grid;gap:24px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:1fr 1fr 1fr}}
+.box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.box h3{margin:0 0 8px;color:var(--moss);font-size:1.15rem}
+.ctl{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:14px;z-index:20}
+.ctl button{background:var(--moss);color:#fff;border:0;border-radius:7px;padding:6px 14px;font-size:14px;cursor:pointer}
+.ctl .n{font-variant-numeric:tabular-nums;color:var(--muted)}
+.ctl .bar{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.ctl .bar i{display:block;height:100%;background:var(--moss)}
+.sec-label{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4px}
+.big{font-size:3rem;font-weight:800;color:var(--moss);line-height:1.1}
+.q{background:var(--goldl);border-left:5px solid var(--gold);padding:12px 18px;border-radius:0 10px 10px 0;font-size:1.25rem;margin:16px 0}
+.hint{color:var(--muted);font-size:1rem}
+.tbl2 td.num{font-weight:600}
+.strike{text-decoration:line-through;color:var(--muted)}
+@media print{header.top,.ctl{display:none}.slide{display:block;page-break-after:always;min-height:0;padding:20px}.slide h1{margin-top:0}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><b>ÚD</b><span>Účtovníctvo a dane právnických osôb II<small>študenti NHF - zimný semester 2026/2027</small></span></a>
+<nav class="main"><a href="index.html">Úvod</a><a href="prednaska.html">Prednáška 1</a><a href="prednaska2.html">Prednáška 2</a><a href="prednaska3.html">Prednáška 3</a><a href="prednaska4.html">Prednáška 4</a><a href="prednaska5.html">Prednáška 5</a><a href="prednaska6.html">Prednáška 6</a><a href="prednaska7.html">Prednáška 7</a><a href="prednaska8.html">Prednáška 8</a><a href="prednaska9.html">Prednáška 9</a><a href="prednaska10.html" class=on>Prednáška 10</a><a href="md-d.html">MD a D</a><a href="tahak.html">Ťahák PP a OP</a><a href="zadania.html">Zadania</a><a href="dppo.html">Postup DPPO</a><a href="app.html">Aplikácia IUP 2 NHF</a></nav>
+</div></header>
+<main class="wrap">
+<div class="deck"><style>
+.cards{display:grid;gap:12px}
+@media(min-width:800px){.cards{grid-template-columns:1fr 1fr 1fr}.cards.c2{grid-template-columns:1fr 1fr}.cards.c4{grid-template-columns:repeat(4,1fr)}}
+.card2{background:#fff;border:1px solid #e0ddd6;border-radius:12px;padding:14px 16px;cursor:pointer;min-height:120px;font-size:1.1rem}
+.card2 .a{display:none;margin-top:8px;color:#3a5233;font-weight:600}
+.card2.open{border-color:#4a6741;background:#e8efe6}
+.card2.open .a{display:block}
+.qcard{background:#fff;border:1px solid #e0ddd6;border-radius:12px;padding:14px 18px}
+.qcard b.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#4a6741;color:#fff;font-size:1.1rem;margin-right:8px}
+.qcard h3{display:inline;font-size:1.2rem;color:#3a5233}
+.qcard p{margin:8px 0 0;font-size:1.05rem}
+.nums{display:grid;gap:14px}
+@media(min-width:800px){.nums{grid-template-columns:repeat(4,1fr)}}
+.nums div{background:#fff;border:1px solid #e0ddd6;border-radius:12px;padding:14px 16px;text-align:center}
+.nums b{display:block;font-size:2.1rem;color:#4a6741;line-height:1.15}
+.nums span{font-size:1rem;color:#4a463f}
+.slide table.tight{font-size:1rem}.slide table.tight td,.slide table.tight th{padding:5px 9px}
+.bars{display:grid;gap:5px;max-width:1050px}
+.bars .b{display:grid;grid-template-columns:120px 1fr 190px;gap:10px;align-items:center;font-size:1.05rem}
+.bars .b .t{height:26px;background:#e0ddd6;border-radius:6px;overflow:hidden}
+.bars .b .t i{display:block;height:100%;background:#4a6741;border-radius:6px;transition:width .25s}
+.bars .b.dist .t i{background:#3d5a80}
+.bars .b.sk .t i{background:#9a7b2f}
+.bars .b .v{font-variant-numeric:tabular-nums;text-align:right}
+.ctrl{background:#fff;border:1px solid #e0ddd6;border-radius:12px;padding:12px 18px;max-width:1050px;margin:0 0 12px}
+.ctrl label{display:block;font-size:1.1rem}
+.ctrl input[type=range]{width:100%}
+.ctrl select{font-size:1.05rem;padding:4px 8px}
+.out2{display:grid;gap:14px;max-width:1050px}
+@media(min-width:800px){.out2{grid-template-columns:1fr 1fr 1fr}}
+.out2 div{border-radius:10px;padding:12px 14px;font-size:1.1rem;background:#fff;border:1px solid #e0ddd6}
+.out2 div b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.out2 div.hot{background:#fce8e8;border-color:#b34040}
+.out2 div.good{background:#e8efe6;border-color:#4a6741}
+.yr{display:flex;align-items:flex-end;gap:6px;height:230px;max-width:1050px;background:#fff;border:1px solid #e0ddd6;border-radius:12px;padding:14px 16px 6px}
+.yr div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.95rem}
+.yr div i{display:block;width:100%;border-radius:5px 5px 0 0;background:#9a7b2f}
+.yr div.no i{background:#3d5a80}
+.yr div span{font-variant-numeric:tabular-nums;font-weight:600}
+.yr div small{color:#7a7468}
+.leg{font-size:1rem;color:#4a463f;margin:6px 0 0}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 5px 0 12px}
+.src{font-size:.92rem!important;color:#7a7468}
+.slide ul.sm li,.slide ol.sm li{font-size:1.1rem}
+.slide.compact .box p{font-size:1.08rem;margin:6px 0}.slide.compact .cols{gap:14px}
+</style>
+
+<section class="slide"><div class="sec-label">Prednáška 10 · 10. 12. 2026</div>
+<h1>Daň z príjmov firiem vo svete: rovnaký zisk, iná daň</h1>
+<p class="lead">Celý semester počítame daň podľa slovenského zákona. Dnes sa pozrieme, ako tú istú úlohu vyriešili iné štáty - a čo to robí s firmami a s ich účtovnými závierkami.</p>
+<div class="cols"><div class="box"><h3>Dnes na prednáške</h3><ol><li>Štyri otázky, na ktoré musí odpovedať každý štát</li><li>Čo sa zdaňuje: zisk, alebo až jeho rozdelenie</li><li>Sadzby a minimálne dane</li><li>Zisk zdanený dvakrát: firma a spoločník, doma a za hranicou</li><li>Čo ukazujú dáta z piatich krajín</li></ol></div>
+<div class="box"><h3>Dnes na cvičení</h3><p><a href="zadania.html#zafir">Zadanie 11 - ZAFÍR s. r. o.</a>: druhý tréning pred 2. písomnou prácou. Rovnaký postup ako minulý týždeň, tentoraz samostatne a s odovzdaním cez aplikáciu.</p><p class="hint">Dnešná prednáška na jednej firme ukáže, že slovenské riešenie je len jedno z možných. Čísla o iných štátoch platia pre rok 2026, zdroje sú na poslednom slide.</p></div></div>
+</section>
+
+<section class="slide"><div class="sec-label">Rámec</div>
+<h2>Štyri otázky, ktoré rieši každý štát</h2>
+<p>Od septembra robíme stále to isté: výsledok hospodárenia → základ dane → daň. Každý z týchto krokov je rozhodnutie, ktoré štát mohol urobiť aj inak.</p>
+<div class="cards c2">
+<div class="qcard"><b class="n">1</b><h3>Čo zdaňujem?</h3><p>Zisk každý rok, alebo až zisk, ktorý firma vyplatí spoločníkom?</p></div>
+<div class="qcard"><b class="n">2</b><h3>Akou sadzbou?</h3><p>Jedna sadzba pre všetkých, alebo iná pre malé a veľké firmy? Podľa zisku, alebo podľa tržieb?</p></div>
+<div class="qcard"><b class="n">3</b><h3>Čo ak firma zisk nemá?</h3><p>Nič, alebo aspoň minimálna daň? A z čoho ju počítať?</p></div>
+<div class="qcard"><b class="n">4</b><h3>Čo so ziskom, ktorý ide ďalej?</h3><p>K spoločníkovi ako dividenda, alebo cez hranicu do iného štátu - kto ho zdaní a koľkokrát?</p></div>
+</div>
+<div class="k">Slovenské odpovede poznáte. Dnes k nim pridáme odpovede ôsmich ďalších štátov.</div>
+</section>
+
+<section class="slide"><div class="sec-label">Svet v číslach</div>
+<h2>Sadzby klesali štyridsať rokov, výnos dane nie</h2>
+<div class="nums">
+<div><b>40,2 %</b><span>priemerná sadzba dane z príjmov firiem vo svete v roku 1980</span></div>
+<div><b>23,6 %</b><span>priemer v roku 2025 (181 jurisdikcií)</span></div>
+<div><b>17,3 %</b><span>podiel dane z príjmov firiem na všetkých daňových príjmoch (priemer 135 jurisdikcií, 2023)</span></div>
+<div><b>3,5 %</b><span>HDP - toľko daň z príjmov firiem v priemere vynáša</span></div>
+</div>
+<div class="cols" style="margin-top:16px"><div class="box"><h3>Čo sa deje teraz</h3><ul class="sm"><li>Podľa OECD sa pokles zastavil: priemer 28,0 % v roku 2000, 21,2 % v roku 2020 aj v roku 2026.</li><li>V roku 2025 zmenilo sadzbu 13 štátov: 8 ju zvýšilo (medzi nimi Slovensko, Estónsko a Litva), 5 znížilo.</li><li>Výnos dane je napriek nižším sadzbám na historicky vysokej úrovni.</li></ul></div>
+<div class="box"><h3>Rozpätie</h3><ul class="sm"><li>Regióny: Ázia 19,7 %, Európa 20,7 %, Afrika 27,2 %, Južná Amerika 28,4 %.</li><li>Najnižšie nenulové sadzby: Turkménsko 8 %, Maďarsko, Barbados a Spojené arabské emiráty 9 %.</li><li>15 jurisdikcií nemá všeobecnú daň z príjmov firiem vôbec (napr. Bahamy, Bermudy, Kajmanie ostrovy).</li><li>Kolumbia s 35 % patrí medzi dvadsať najvyšších sadzieb sveta.</li></ul></div></div>
+<p class="src">Zdroje: Tax Foundation, Corporate Tax Rates around the World 2025; OECD, Corporate Tax Statistics 2026.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Otázka 1 · Čo sa zdaňuje</div>
+<h2>Tri modely</h2>
+<div class="cols c3">
+<div class="box"><h3>1. Ročný zisk</h3><p>Výsledok hospodárenia sa upraví na základ dane a zdaní sa každý rok, či ho firma vyplatí, alebo nie.</p><p class="hint">Slovensko, Česko, Rakúsko, Nemecko, Poľsko, USA, Kolumbia a väčšina sveta. Toto robíme celý semester: r. 100 → r. 400.</p></div>
+<div class="box"><h3>2. Rozdelený zisk</h3><p>Kým zisk zostáva vo firme, daň je nula. Platí sa až vtedy, keď zisk firmu opustí - ako dividenda alebo ako skryté rozdelenie.</p><p class="hint">Estónsko od roku 2000, Gruzínsko od 2017, Lotyšsko od 2018. V Poľsku si ho môžu zvoliť menšie firmy („estoński CIT“).</p></div>
+<div class="box"><h3>3. Podlaha navyše</h3><p>K jednému z modelov štát pridá minimálnu daň: firma zaplatí aspoň niečo, aj keď jej bežný výpočet vyjde nízko alebo na nulu.</p><p class="hint">Slovensko, Rakúsko, Poľsko, Maďarsko, Kolumbia; pre najväčšie skupiny 15 % na celom svete.</p></div>
+</div>
+<div class="q">Otázka do pléna: ktorý model je výhodnejší pre firmu, ktorá rastie a celý zisk investuje späť? A ktorý pre štát, ktorý potrebuje príjmy každý rok?</div>
+</section>
+
+<section class="slide"><div class="sec-label">Otázka 1 · Čo sa zdaňuje</div>
+<h2>Estónsky model: daň až pri výplate</h2>
+<div class="cols"><div>
+<div class="eq">daň = čistá výplata × 22 / 78</div>
+<p>Z hrubej sumy 100 ide 22 štátu a 78 spoločníkovi, preto 22/78. Čistá dividenda 30 000 €: daň 30 000 × 22/78 = <b>8 462 €</b>.</p>
+<table class="tight"><tr><th>Štát</th><th>Zlomok</th><th class="num">Daň z čistej výplaty</th></tr>
+<tr><td>Estónsko</td><td>22/78</td><td class="num">28,2 %</td></tr>
+<tr><td>Lotyšsko</td><td>20/80</td><td class="num">25,0 %</td></tr>
+<tr><td>Gruzínsko</td><td>15/85</td><td class="num">17,6 %</td></tr></table>
+<p class="hint">Novinka 2026 v Lotyšsku: firma, ktorej spoločníkmi sú len fyzické osoby, môže použiť režim 15/85 a spoločníkovi sa z dividendy zrazí ďalších 6 %.</p>
+</div>
+<div class="box"><h3>Čo sa mení pre účtovníka</h3><ul class="sm"><li><b>Výsledok hospodárenia už nie je východiskom dane.</b> Daň ide za peniazmi, ktoré odchádzajú spoločníkom.</li><li><b>Žiadna daňová strata, žiadna odložená daň.</b> Nie je čo odpočítavať ani prenášať.</li><li><b>Žiadne PP a OP, ako ich poznáme.</b> Namiesto nich sa sleduje, čo je skryté rozdelenie zisku: súkromné výdavky, výhody pre spoločníkov, ceny medzi závislými osobami.</li><li><b>Motivácia:</b> zisk nechať vo firme a investovať. <b>Riziko pre štát:</b> daň sa dá odkladať bez časového limitu.</li></ul></div></div>
+</section>
+
+<section class="slide"><div class="sec-label">Jedna firma, deväť štátov</div>
+<h2>Firma A: kde zaplatí najviac a kde najmenej?</h2>
+<div class="cols"><div class="box"><h3>Firma A, obchodná spoločnosť, rok 2026</h3>
+<table class="tight"><tr><td>Tržby</td><td class="num">800 000 €</td></tr><tr><td>Účtovný zisk pred zdanením</td><td class="num">60 000 €</td></tr><tr><td>Nedaňový náklad (súkromná cesta konateľa zaplatená firmou)</td><td class="num">5 000 €</td></tr><tr><td>Čistá dividenda spoločníkom</td><td class="num">30 000 €</td></tr><tr><th>Základ dane v klasickom modeli</th><th class="num">65 000 €</th></tr></table></div>
+<div class="box"><h3>Pravidlá hry</h3><ul class="sm"><li>Všade rovnaký základ dane: zisk + nedaňový náklad = 65 000 €.</li><li>Len daň, ktorú platí firma. Daň spoločníka z dividendy nechávame bokom.</li><li>Pravidlá roku 2026, žiadne staré straty, žiadne miestne dane.</li></ul>
+<div class="q" style="font-size:1.1rem">Váš tip skôr, ako prejdeme ďalej: Slovensko bude z deviatich štátov na ktorom mieste?</div></div></div>
+</section>
+
+<section class="slide"><div class="sec-label">Jedna firma, deväť štátov</div>
+<h2>Firma A: daň v deviatich štátoch</h2>
+<div class="ctrl"><label>Čistá dividenda, ktorú firma vyplatí: <b id="divv">30 000 €</b> <span class="hint">(posuňte - mení sa len Estónsko a Lotyšsko)</span></label><input type="range" id="div" min="0" max="55000" step="5000" value="30000"></div>
+<div class="bars" id="bars9"></div>
+<p class="leg"><i style="background:#4a6741"></i>daň zo zisku<i style="background:#3d5a80"></i>daň z rozdeleného zisku<i style="background:#9a7b2f"></i>Slovensko <span class="hint">· percento = daň / účtovný zisk 60 000 €</span></p>
+<p class="src">Poľsko: 9 % pre malého daňovníka (tržby do 2 mil. €), inak 19 %. Litva: 17 %, malé firmy 7 %. Kolumbia: 35 %. Estónsko a Lotyšsko zdania aj súkromnú cestu ako skryté rozdelenie zisku. Výpočet podľa pravidiel platných v roku 2026.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Otázka 2 · Akou sadzbou</div>
+<h2>Jedna sadzba, pásma, alebo viac úrovní</h2>
+<table class="tight"><tr><th>Riešenie</th><th>Kto</th><th>Ako to funguje</th></tr>
+<tr><td><b>Jedna sadzba</b></td><td>Česko 21 %, Rakúsko 23 %, Maďarsko 9 %, Kolumbia 35 %</td><td>Základ dane × sadzba, bez ohľadu na veľkosť firmy.</td></tr>
+<tr><td><b>Pásma podľa zisku</b></td><td>Holandsko</td><td>19 % z prvých 200 000 € zisku, 25,8 % z toho, čo je nad. Vyššia sadzba sa týka len časti nad hranicou.</td></tr>
+<tr><td><b>Pásma podľa tržieb</b></td><td>Slovensko</td><td>10 % do 100 000 € výnosov, 21 % do 5 mil. €, 24 % nad. Sadzba sa určí podľa výnosov a platí pre <b>celý</b> základ dane.</td></tr>
+<tr><td><b>Nižšia sadzba pre malé firmy</b></td><td>Poľsko, Litva</td><td>Poľsko 9 % namiesto 19 % do 2 mil. € tržieb. Litva 7 % namiesto 17 %, v prvých dvoch rokoch 0 %.</td></tr>
+<tr><td><b>Viac úrovní</b></td><td>USA, Nemecko</td><td>USA: federálna daň 21 % + štáty 0 až 11,5 %, spolu v priemere 25,6 %. Nemecko: federálna daň so solidárnou prirážkou 15,825 % + obecná živnostenská daň, spolu okolo 30 %; federálna sadzba má od roku 2028 klesať o 1 bod ročne.</td></tr></table>
+<div class="note"><b>Slovenský skok.</b> Základ dane 400 000 €. Pri výnosoch 5 000 000 € je daň 21 % = 84 000 €. Pri výnosoch 5 000 001 € je daň 24 % = 96 000 €. Jedno euro tržieb navyše stojí 12 000 € na dani - a minimálna daň stúpne z 3 840 € na 11 520 €. Pri pásmach podľa zisku (Holandsko) takýto skok nevzniká.</div>
+</section>
+
+<section class="slide compact"><div class="sec-label">Otázka 3 · Čo ak firma zisk nemá</div>
+<h2>Šesť odpovedí na stratu</h2>
+<div class="cols c3">
+<div class="box"><h3>Pevná suma</h3><p>Podľa tržieb alebo právnej formy, platí sa aj pri strate.</p><p class="hint">Slovensko 340 až 11 520 €, Rakúsko 500 € (GmbH)</p></div>
+<div class="box"><h3>Percento z tržieb</h3><p>Keď je zisk nízky alebo záporný, základom sa stane časť tržieb.</p><p class="hint">Maďarsko, Poľsko</p></div>
+<div class="box"><h3>15 % z účtovného zisku</h3><p>Daň nesmie klesnúť pod 15 % zisku, ktorý vychádza z účtovníctva. Pri strate nič.</p><p class="hint">Kolumbia, globálna minimálna daň, USA pre najväčšie korporácie</p></div>
+<div class="box"><h3>Žiadna podlaha</h3><p>Strata = žiadna daň, strata sa prenáša do ďalších rokov.</p><p class="hint">Česko, Litva</p></div>
+<div class="box"><h3>Daň z rozdelenia</h3><p>Daň zo zisku neexistuje, strata teda nič nemení.</p><p class="hint">Estónsko, Lotyšsko</p></div>
+<div class="box"><h3>Firma A so stratou 10 000 €</h3><p style="font-size:1.05rem">Rovnaké tržby, súkromná cesta, žiadna dividenda:</p><p style="font-size:1.05rem"><b>Slovensko 3 840 €</b> · Maďarsko 1 440 € · Estónsko 1 410 € · Lotyšsko 1 250 € · Rakúsko 500 € · Česko, Litva, Poľsko, Kolumbia 0 €</p></div>
+</div>
+<p class="hint">Maďarsko: 9 % z 2 % tržieb, dá sa mu vyhnúť osobitným výkazom. Poľsko: malí daňovníci sú od minimálnej dane oslobodení. Estónsko a Lotyšsko: daň zo súkromnej cesty.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Otázka 3 · Čo ak firma zisk nemá</div>
+<h2>Slovenská minimálna daň: zóna, v ktorej zisk nič nestojí</h2>
+<div class="ctrl"><label>Výnosy firmy: <select id="band"><option value="0">do 50 000 € (sadzba 10 %, minimum 340 €)</option><option value="1" selected>50 000 až 100 000 € (10 %, minimum 960 €)</option><option value="2">100 000 až 250 000 € (21 %, minimum 960 €)</option><option value="3">250 000 až 500 000 € (21 %, minimum 1 920 €)</option><option value="4">500 000 € až 5 mil. € (21 %, minimum 3 840 €)</option><option value="5">nad 5 mil. € (24 %, minimum 11 520 €)</option></select></label>
+<label style="margin-top:8px">Základ dane: <b id="zdv"></b></label><input type="range" id="zd" min="-20000" max="60000" step="500" value="5000"></div>
+<div class="out2"><div><span>Vypočítaná daň</span><b id="o1"></b></div><div><span>Minimálna daň</span><b id="o2"></b></div><div id="o3box"><span>Firma zaplatí</span><b id="o3"></b></div></div>
+<div class="k" id="zmsg" style="font-size:1.25rem"></div>
+<p class="hint">Vo vnútri zóny zaplatí firma rovnako pri strate aj pri zisku. Strata už daň neušetrí a vykázať malý zisk nič nestojí. Rozdiel medzi minimálnou a vypočítanou daňou si firma môže započítať v ďalších troch rokoch. Pravidlá roku 2026 (§ 15 a § 46b ZDP).</p>
+</section>
+
+<section class="slide"><div class="sec-label">Otázka 3 · Podlaha pre najväčších</div>
+<h2>Globálna minimálna daň 15 %</h2>
+<div class="cols"><div class="box"><h3>Ako funguje</h3><ul class="sm"><li>Týka sa skupín s konsolidovanými výnosmi aspoň <b>750 mil. €</b>.</li><li>V každom štáte sa porovná daň so ziskom, ktorý vychádza z <b>účtovnej závierky</b>. Ak je to menej ako 15 %, rozdiel sa dorovná.</li><li>Dorovná ho najprv štát, kde zisk vznikol (domáca dorovnávacia daň). Ak to neurobí, vyberie si ho štát materskej spoločnosti.</li><li>Slovensko: zákon č. 507/2023 Z. z. o dorovnávacej dani.</li></ul></div>
+<div class="box"><h3>Čo to zmenilo</h3><ul class="sm"><li>Nulová sadzba už veľkým skupinám nepomôže: Bahamy, Bermudy, Bahrajn, Jersey, Guernsey a ostrov Man zaviedli pre ne 15 %.</li><li>Maďarsko, Írsko či Emiráty si svoje nízke sadzby nechali pre bežné firmy a veľkým skupinám dorovnávajú do 15 %.</li><li>Január 2026: dohoda „side-by-side“ - skupiny s materskou spoločnosťou v USA sú z časti pravidiel vyňaté, lebo USA majú vlastné minimálne dane.</li><li>USA: vlastná 15 % daň z účtovného zisku pre korporácie so ziskom nad 1 mld. USD.</li></ul></div></div>
+<div class="k">Spoločná myšlienka: keď štát neverí základu dane, vráti sa k účtovnému zisku. Preto sa v tomto predmete učíme oboje.</div>
+</section>
+
+<section class="slide"><div class="sec-label">Otázka 4 · Zisk ide ďalej</div>
+<h2>Firma a spoločník: ten istý zisk zdanený dvakrát</h2>
+<div class="cols"><div>
+<p>Firma zdaní zisk. Čo zostane, vyplatí spoločníkovi - a ten z toho platí znova. Štáty to riešia štyrmi spôsobmi:</p>
+<table class="tight"><tr><th>Riešenie</th><th>Kto</th></tr>
+<tr><td><b>Nižšia sadzba na dividendy</b>, daň zrazí firma pri výplate</td><td>Slovensko: 7 % zo zisku od roku 2025 (zo zisku za rok 2024 ešte 10 %)</td></tr>
+<tr><td><b>Zápočet (imputácia)</b>: spoločník si od svojej dane odpočíta daň, ktorú už zaplatila firma</td><td>Austrália, Nový Zéland, Malta</td></tr>
+<tr><td><b>Dividenda medzi firmami sa nezdaňuje</b></td><td>Slovensko (r. 210 priznania - poznáte z cvičení), väčšina Európy</td></tr>
+<tr><td><b>Jedna daň až pri výplate</b></td><td>Estónsko, Lotyšsko</td></tr></table></div>
+<div class="box"><h3>Slovensko: zo zisku 100 €</h3>
+<table class="tight"><tr><th>Výnosy firmy</th><th class="num">Daň firmy</th><th class="num">Dividenda</th><th class="num">Zrážka 7 %</th><th class="num">Spoločník dostane</th><th class="num">Spolu daň</th></tr>
+<tr><td>do 100 000 €</td><td class="num">10,00</td><td class="num">90,00</td><td class="num">6,30</td><td class="num">83,70</td><td class="num"><b>16,3 %</b></td></tr>
+<tr><td>do 5 mil. €</td><td class="num">21,00</td><td class="num">79,00</td><td class="num">5,53</td><td class="num">73,47</td><td class="num"><b>26,5 %</b></td></tr>
+<tr><td>nad 5 mil. €</td><td class="num">24,00</td><td class="num">76,00</td><td class="num">5,32</td><td class="num">70,68</td><td class="num"><b>29,3 %</b></td></tr></table>
+<p class="hint">Preto sa sadzba dane firmy nedá čítať samostatne: rozhoduje súčet oboch vrstiev. V zadaní ZAFÍR dnes zrazíte daň z dividendy fyzickej osobe, firme nie.</p></div></div>
+</section>
+
+<section class="slide"><div class="sec-label">Otázka 4 · Zisk ide ďalej</div>
+<h2>Zisk cez hranicu: celý svet, alebo len vlastné územie</h2>
+<div class="cols"><div class="box"><h3>Celosvetový princíp</h3><p>Domáca firma zdaňuje všetko, čo zarobí kdekoľvek. Daň zaplatenú v cudzine si započíta.</p><p class="hint">To je tabuľka E a r. 710: dnes na cvičení licencia z Česka (HEIZTECHNIK). V OECD pri ňom pre zahraničné zisky zostali už len Čile, Kolumbia a Mexiko.</p></div>
+<div class="box"><h3>Teritoriálny princíp</h3><p>Štát zdaňuje to, čo vzniklo na jeho území. Zisky dcérskych firiem zo zahraničia (dividendy) oslobodí.</p><p class="hint">Za 30 rokov k nemu prešla väčšina vyspelých štátov; USA v roku 2018. Aj u nás: dividenda od dcérskej firmy nie je predmetom dane.</p></div></div>
+<div class="cols" style="margin-top:14px"><div class="box"><h3>Slabé miesto oboch</h3><p>Firmy v skupine si môžu zisk presunúť cenami medzi sebou tam, kde je daň nižšia. Preto existuje r. 110 (ceny medzi závislými osobami), zrážková daň z licencií a úrokov a globálna minimálna daň.</p></div>
+<div class="box"><h3>Kde ste to už videli</h3><p>Prednášky <a href="prednaska5.html">5</a>, <a href="prednaska6.html">6</a> a <a href="prednaska7.html">7</a>, prednášky KPMG z 5. a 12. 11. (<a href="index.html#kpmg">podklady</a>), zadania MALACHIT, JASPIS, TOPÁS a dnes ZAFÍR.</p></div></div>
+</section>
+
+<section class="slide"><div class="sec-label">Z ciest · november 2026</div>
+<h2>Kolumbia: najvyššia sadzba a podlaha, ktorá väčšinou spí</h2>
+<div class="cols"><div>
+<ul class="sm"><li><b>35 %</b> zo základu dane - najviac z našich deviatich štátov. Firma A by tam zaplatila 22 750 €, na Slovensku 13 650 €.</li><li><b>Podlaha 15 %</b> (tasa de tributación depurada): daň nesmie byť nižšia ako 15 % upraveného účtovného zisku. Zobudí sa len vtedy, keď firma využíva oslobodenia a úľavy. Pri strate sa neplatí nič.</li><li><b>Renta presuntiva</b>: staršia minimálna daň z vlastného imania, od roku 2021 so sadzbou 0 %.</li><li>Daňová strata sa prenáša 12 rokov, bez stropu.</li></ul>
+<p class="hint">Firmu A a porovnanie deviatich štátov som v novembri prednášal na Universidad Externado v Bogote, na Javeriana a Universidad del Valle v Cali a na kongrese REDICEAC v Ibagué.</p></div>
+<div class="box"><h3>Kedy sa kolumbijská podlaha zobudí (mil. COP)</h3>
+<table class="tight"><tr><td>Účtovný zisk pred zdanením</td><td class="num">1 000</td></tr><tr><td>+ nedaňové náklady</td><td class="num">50</td></tr><tr><td>- oslobodený príjem alebo osobitný odpočet</td><td class="num">700</td></tr><tr><td>= základ dane</td><td class="num">350</td></tr><tr><td>Daň 35 %</td><td class="num">122,5</td></tr><tr><td>Upravený zisk = 1 000 + 50</td><td class="num">1 050</td></tr><tr><td>Daň / upravený zisk</td><td class="num">11,7 %</td></tr><tr><td>Dorovnanie = 1 050 × 15 % - 122,5</td><td class="num">35,0</td></tr><tr><th>Daň spolu</th><th class="num">157,5</th></tr></table>
+<p class="hint">Slovenská podlaha trafí malé a stratové firmy. Kolumbijská trafí firmy, ktoré využívajú úľavy.</p></div></div>
+</section>
+
+<section class="slide"><div class="sec-label">Čo ukazujú dáta</div>
+<h2>Zákon nechá stopu v účtovných závierkach</h2>
+<p>Zo stratových slovenských firiem (strata pred zdanením): koľko percent aj tak vykázalo daň z príjmov?</p>
+<div class="yr" id="yr"></div>
+<p class="leg"><i style="background:#9a7b2f"></i>roky s daňovou licenciou (2014 až 2017) a s minimálnou daňou (od 2024)<i style="background:#3d5a80"></i>roky bez podlahy (2018 až 2023)</p>
+<div class="cols" style="margin-top:10px"><div class="box"><h3>Odkiaľ to je</h3><p style="font-size:1.05rem">Vlastný výpočet z 4,9 milióna účtovných závierok 878-tisíc firiem zo Slovenska, Estónska, Lotyšska, Kolumbie a Ekvádoru (2014 až 2025). Dáta sú voľne dostupné: <a href="https://doi.org/10.5281/zenodo.23328853">doi.org/10.5281/zenodo.23328853</a>.</p></div>
+<div class="box"><h3>Ako to čítať</h3><p style="font-size:1.05rem">Podlaha zmizla v roku 2018 a vrátila sa v roku 2024 - a s ňou daň v závierkach stratových firiem. Je to opis, nie dôkaz príčiny.</p></div></div>
+</section>
+
+<section class="slide"><div class="sec-label">Čo ukazujú dáta</div>
+<h2>Päť krajín, päť stôp</h2>
+<table class="tight"><tr><th>Krajina a zmena pravidiel</th><th>Čo vidno v závierkach</th></tr>
+<tr><td><b>Slovensko</b>: minimálna daň od roku 2024</td><td>Daň vykazuje 96 % firiem (2024 a 2025); v rokoch bez podlahy to bolo 67 %. U tých istých firiem s tržbami do 100 000 € stúpla medzi rokmi 2023 a 2024 mediánová rentabilita aktív pred zdanením z 3,6 % na 6,9 % a podiel stratových klesol z 32,8 % na 27,9 %.</td></tr>
+<tr><td><b>Lotyšsko</b>: od roku 2018 daň z rozdeleného zisku</td><td>Mediánová efektívna sadzba dane klesla na 0 %. Mediánová rentabilita aktív pred zdanením: 1,4 % v rokoch 2014 až 2017, 5,2 % v rokoch 2018 až 2025.</td></tr>
+<tr><td><b>Estónsko</b>: daň z rozdeleného zisku od roku 2000</td><td>V bežnom roku vykáže daň z príjmov len 12 % firiem. Ostatné zisk nevyplácali.</td></tr>
+<tr><td><b>Kolumbia</b>: renta presuntiva 0 % od roku 2021</td><td>Podiel stratových firiem, ktoré vykážu daň, klesol zo 61 % na 40 %.</td></tr>
+<tr><td><b>Ekvádor</b>: zrušený minimálny preddavok na daň (anticipo)</td><td>Daň vykazuje 58 % firiem namiesto 78 %.</td></tr></table>
+<div class="note">Firmy na pravidlá reagujú: keď zisk nič nestojí, vykážu ho; keď strata nič neušetrí, nevykážu ju. Kto číta účtovnú závierku, má poznať aj daňové pravidlá krajiny a roka. Sú to opisné výsledky, príčinné súvislosti skúmame ďalej - článok o tom, prečo firmy vykazujú radšej malý zisk ako malú stratu, je v recenznom konaní v časopise European Accounting Review.</div>
+</section>
+
+<section class="slide"><div class="sec-label">Krátko</div>
+<h2>Úľavy: kde sa sadzba nepoužije celá</h2>
+<div class="cols c3">
+<div class="box"><h3>Výskum a vývoj</h3><p>Náklady na výskum a vývoj sa od základu dane odpočítajú ešte raz navyše. Na Slovensku § 30c ZDP, v priznaní r. 501.</p></div>
+<div class="box"><h3>Patent box</h3><p>Príjmy z patentov a softvéru sú sčasti oslobodené. Na Slovensku § 13a a 13b ZDP, v priznaní r. 240.</p></div>
+<div class="box"><h3>Investičné stimuly a osobitné zóny</h3><p>Úľava na dani za investíciu v určenom regióne alebo odvetví. V priznaní r. 610.</p></div>
+</div>
+<div class="k">Zákonná sadzba hovorí, koľko sa platí z jedného eura základu dane. Koľko sa naozaj zaplatí zo zisku, ukáže až efektívna sadzba: daň / zisk.</div>
+<p class="hint">Práve úľavy sú dôvod, prečo vznikli podlahy typu 15 %: štát úľavu dá, ale nedovolí, aby daň klesla pod určitú úroveň.</p>
+</section>
+
+<section class="slide"><div class="sec-label">Overte sa</div>
+<h2>Šesť rýchlych otázok</h2>
+<p class="hint">Kliknite na kartu, odpoveď sa odkryje.</p>
+<div class="cards">
+<div class="card2" onclick="this.classList.toggle('open')">Estónska firma zarobila 100 000 € a nič nevyplatila. Koľko zaplatí dane zo zisku?<div class="a">Nič. Daň vznikne až pri výplate zisku alebo pri skrytom rozdelení.</div></div>
+<div class="card2" onclick="this.classList.toggle('open')">Slovenská firma má výnosy 300 000 € a daňovú stratu. Koľko zaplatí?<div class="a">Minimálnu daň 1 920 € (pásmo 250 000 až 500 000 €).</div></div>
+<div class="card2" onclick="this.classList.toggle('open')">Holandská firma má zisk 300 000 €. Aká je jej daň?<div class="a">200 000 × 19 % + 100 000 × 25,8 % = 63 800 €. Vyššia sadzba len z časti nad hranicou.</div></div>
+<div class="card2" onclick="this.classList.toggle('open')">Slovenská firma s výnosmi 6 mil. € má základ dane 300 000 €. Akou sadzbou sa zdaní?<div class="a">24 % z celého základu = 72 000 €. Sadzbu určujú výnosy, nie zisk.</div></div>
+<div class="card2" onclick="this.classList.toggle('open')">Koho sa týka globálna minimálna daň 15 %?<div class="a">Skupín s konsolidovanými výnosmi aspoň 750 mil. €. Bežnej s. r. o. nie.</div></div>
+<div class="card2" onclick="this.classList.toggle('open')">Slovenská s. r. o. (výnosy 2 mil. €) vyplatí celý zisk po zdanení fyzickej osobe. Koľko zo zisku 100 € zoberie daň spolu?<div class="a">21 € + 7 % zo 79 € = 26,53 €.</div></div>
+</div>
+</section>
+
+<section class="slide"><div class="sec-label">Zhrnutie</div>
+<h2>Čo si z dneška zapamätať</h2>
+<ol>
+<li><b>Sadzba nie je daň.</b> Rozhoduje aj základ, podlaha a to, čo sa stane pri výplate zisku.</li>
+<li><b>Tri modely:</b> zdaniť zisk každý rok, zdaniť až rozdelený zisk, alebo k tomu pridať podlahu.</li>
+<li><b>Slovensko je nezvyčajné v dvoch veciach:</b> sadzbu určujú výnosy, nie zisk, a minimálna daň sa platí aj pri strate.</li>
+<li><b>Podlahy trafia rôzne firmy:</b> pevná suma malé a stratové, 15 % z účtovného zisku veľké a tie s úľavami.</li>
+<li><b>Pravidlá menia čísla v závierkach.</b> Výsledok hospodárenia treba čítať spolu so zákonom, ktorý v tom roku platil.</li>
+</ol>
+<div class="k">Na cvičení: <a href="zadania.html#zafir">Zadanie 11 - ZAFÍR s. r. o.</a> Od výsledku hospodárenia k priznaniu, samostatne.</div>
+</section>
+
+<section class="slide"><div class="sec-label">Zdroje</div>
+<h2>Odkiaľ sú čísla</h2>
+<ul class="sm">
+<li>Slovensko: zákon č. 595/2003 Z. z. o dani z príjmov, § 15, § 43 a § 46b, znenie účinné od 1. 1. 2026 - <a href="https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html">slov-lex.sk</a>; zákon č. 507/2023 Z. z. o dorovnávacej dani - <a href="https://static.slov-lex.sk/static/SK/ZZ/2023/507/20251231.html">slov-lex.sk</a>.</li>
+<li>Svetové priemery a zmeny sadzieb: Tax Foundation, <a href="https://taxfoundation.org/data/all/global/corporate-tax-rates-by-country-2025/">Corporate Tax Rates around the World 2025</a>.</li>
+<li>Výnos dane a vývoj sadzieb: OECD, <a href="https://www.oecd.org/en/publications/corporate-tax-statistics-2026_73af6222-en.html">Corporate Tax Statistics 2026</a>.</li>
+<li>Estónsko, Lotyšsko, Gruzínsko, Litva, Maďarsko, Poľsko, Holandsko, USA, Nemecko: <a href="https://taxsummaries.pwc.com/">PwC Worldwide Tax Summaries</a> (stav 2026); Estónsko aj KPMG Tax Card 2026; USA aj Tax Foundation, Combined State and Federal Corporate Income Tax Rates in 2026.</li>
+<li>Česko a Rakúsko: zákon o daních z příjmů; Körperschaftsteuergesetz § 22 a § 24.</li>
+<li>Kolumbia: Estatuto Tributario, čl. 147, 188 a 240 (Ley 2277 de 2022).</li>
+<li>Celosvetový a teritoriálny princíp: Tax Foundation, <a href="https://taxfoundation.org/anti-base-erosion-provisions-territorial-tax-systems-oecd-countries/">Anti-Base Erosion Provisions and Territorial Tax Systems in OECD Countries</a>; Cato Institute, International Tax Primer (2025). Imputácia: Parliamentary Budget Office (Austrália), Dividend imputation and franking credits (2024).</li>
+<li>Globálna minimálna daň: OECD, <a href="https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/global-minimum-tax/side-by-side-package.pdf">Side-by-Side Package</a>, 5. 1. 2026.</li>
+<li>Dáta z piatich krajín: A. Marci, panel účtovných závierok SK, EE, LV, CO, EC, <a href="https://doi.org/10.5281/zenodo.23328853">doi.org/10.5281/zenodo.23328853</a>; výsledky aj na <a href="https://impuestos-minimos-rediceac.vercel.app">impuestos-minimos-rediceac.vercel.app</a>.</li>
+</ul>
+<p class="hint">Údaje o zahraničných daňových systémoch sú zjednodušené na úroveň firmy a platia pre rok 2026; pred použitím v praxi ich treba overiť v aktuálnom znení zákona daného štátu.</p>
+</section>
+<script>
+(function(){
+  var f=function(x){return Math.round(x).toLocaleString('sk-SK').replace(/ /g,' ')+' €';};
+  var base=65000,profit=60000,priv=5000;
+  var C=[['Poľsko',function(){return base*.09},''],['Maďarsko',function(){return base*.09},''],['Lotyšsko',function(d){return (d+priv)*20/80},'dist'],['Estónsko',function(d){return (d+priv)*22/78},'dist'],['Litva',function(){return base*.17},''],['Slovensko',function(){return base*.21},'sk'],['Česko',function(){return base*.21},''],['Rakúsko',function(){return base*.23},''],['Kolumbia',function(){return base*.35},'']];
+  var el=document.getElementById('bars9'),s=document.getElementById('div'),dv=document.getElementById('divv');
+  function draw(){var d=+s.value;dv.textContent=f(d);var rows=C.map(function(c){return [c[0],c[1](d),c[2]]}).sort(function(a,b){return a[1]-b[1]});el.innerHTML=rows.map(function(r){return '<div class="b '+r[2]+'"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/22750*100).toFixed(1)+'%"></i></span><span class="v">'+f(r[1])+' · '+(r[1]/profit*100).toFixed(1).replace('.',',')+' %</span></div>'}).join('');}
+  s.addEventListener('input',draw);draw();
+
+  var B=[[10,340],[10,960],[21,960],[21,1920],[21,3840],[24,11520]];
+  var band=document.getElementById('band'),zd=document.getElementById('zd');
+  function calc(){var b=B[+band.value],z=+zd.value,t=Math.max(0,z)*b[0]/100,p=Math.max(t,b[1]),lim=b[1]/b[0]*100;
+    document.getElementById('zdv').textContent=(z<0?'strata ':'')+f(Math.abs(z));
+    document.getElementById('o1').textContent=f(t);document.getElementById('o2').textContent=f(b[1]);document.getElementById('o3').textContent=f(p);
+    document.getElementById('o3box').className=t<b[1]?'hot':'good';
+    document.getElementById('zmsg').textContent=t<b[1]?'Zóna bez nákladov: až do základu dane '+f(lim)+' zaplatí firma vždy '+f(b[1])+'.':'Mimo zóny: vypočítaná daň je vyššia ako minimálna, platí sa bežná sadzba '+b[0]+' %.';}
+  band.addEventListener('change',calc);zd.addEventListener('input',calc);calc();
+
+  var Y=[[2014,82.5,1],[2015,89.7,1],[2016,90.3,1],[2017,90.7,1],[2018,18.1,0],[2019,16.3,0],[2020,13.1,0],[2021,13.2,0],[2022,14.5,0],[2023,14.7,0],[2024,89.4,1],[2025,93.0,1]];
+  document.getElementById('yr').innerHTML=Y.map(function(y){return '<div class="'+(y[2]?'':'no')+'"><span>'+String(y[1].toFixed(0))+' %</span><i style="height:'+(y[1]*1.7)+'px"></i><small>'+y[0]+'</small></div>'}).join('');
+})();
+</script>
+
+</div>
+<div class="ctl"><button id="prev">◀</button><button id="next">▶</button><span class="n" id="n"></span><div class="bar"><i id="bar"></i></div><button id="all" style="background:var(--white);color:var(--moss);border:1px solid var(--moss)">Všetky slidy</button></div>
+<script>
+(function(){
+  const s=[...document.querySelectorAll('.slide')];let i=0;
+  const n=document.getElementById('n'),bar=document.getElementById('bar');
+  function show(k){i=Math.max(0,Math.min(s.length-1,k));s.forEach((x,j)=>x.classList.toggle('on',j===i));n.textContent=(i+1)+' / '+s.length;bar.style.width=((i+1)/s.length*100)+'%';history.replaceState(null,'','#'+(i+1));window.scrollTo(0,0);}
+  const h=parseInt((location.hash||'').slice(1),10);show(isNaN(h)?0:h-1);
+  document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1);}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}else if(e.key==='Home')show(0);else if(e.key==='End')show(s.length-1);});
+  document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('all').onclick=()=>{document.body.classList.toggle('all');s.forEach(x=>x.style.display=document.body.classList.contains('all')?'block':'');if(!document.body.classList.contains('all'))show(i);};
+  let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(d<0?i+1:i-1);tx=null;});
+})();
+</script>
+
+</main>
+<footer class="bot"><div class="in"><span>Ing. Anton Marci, PhD. - Katedra účtovníctva a audítorstva FHI EU v Bratislave - anton.marci@euba.sk</span><span>Zákony: <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2003/595/20260101">ZDP</a> · <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2004/222/20260101">ZDPH</a> · <a href="https://www.slov-lex.sk/ezbierky-fe/pravne-predpisy/SK/ZZ/2002/431/20260101">zákon o účtovníctve</a> (slov-lex.sk, znenie od 1. 1. 2026)</span></div></footer>
+</body>
+</html>

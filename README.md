@@ -4,7 +4,7 @@ Statická stránka, žiadny build nie je potrebný. Otvorí sa aj priamo z disku
 
 Obsah:
 - index.html      úvod do predmetu (hodnotenie, harmonogram, ako prebieha cvičenie, odkazy na zákony)
-- prednaska.html  prednáška 1 (24 slidov, ovládanie šípkami, tlačidlo "Všetky slidy" na tlač); prednaska2 až prednaska9.html ďalšie prednášky
+- prednaska.html  prednáška 1 (24 slidov, ovládanie šípkami, tlačidlo "Všetky slidy" na tlač); prednaska2 až prednaska10.html ďalšie prednášky
 - dppo.html       postup vyplnenia DPPO 2025 riadok po riadku + odkaz na formulár FS SR (rovnaký obsah ako karta Postup DPPO v appke, zdroj app-src/src/data/dppoSteps.js)
 - tahak.html      ťahák: prečo vznikajú PP a OP, tabuľka prípadov s odkazmi na slov-lex, Advers riadok po riadku
 - zadania.html    zadania Kaviareň a Advers (NHF verzia) + návod na aplikáciu
@@ -14,6 +14,7 @@ Obsah:
 - PR-07-NHF-zadanie.docx  zadanie 8 (JASPIS) - bez CSV, v tomto zadaní sa neúčtuje
 - PR-08-NHF-zadanie.docx  zadanie 9 (JASPIS, DPH v praxi) - bez CSV; PR-10-*-import.xml sú hlavičky tlačív REGDPv24, DPHv25, KVDPHv25, SVDPHv20 na načítanie do formulárov finančnej správy
 - prednaska9.html opakovanie pred 2. písomnou prácou (príklad RUBÍN s. r. o.); zadanie k nej: PR-09-NHF-zadanie.docx/.csv + PR-09-DPPO-2025-import.xml (Zadanie 10 - TOPÁS, zabudované aj v appke). Riešenie, riešenie XML a kľúč PR-09-NHF-kluc.json sú o priečinok vyššie a na web sa nedávajú, kým sa zadanie používa.
+- prednaska10.html daň z príjmov firiem vo svete (modely, sadzby, minimálne dane, dáta z piatich krajín); zadanie k cvičeniu 10. 12.: PR-10-NHF-zadanie.docx/.csv + PR-10-NHF-DPPO-2025-import.xml (Zadanie 11 - ZAFÍR, zabudované aj v appke). Riešenie, riešenie XML a kľúč PR-10-NHF-kluc.json sú o priečinok vyššie a na web sa nedávajú, kým sa zadanie používa.
 - Odovzdávanie: v appke tlačidlo Odovzdať (karta Denník) pošle XLSX z denníka + XML priznania na /api/odovzdat. Funkcie sú v api/ (odovzdat.js prijíma, odovzdane.js vydáva zoznam a súbory vyučujúcemu), ukladajú do Vercel Blob (private store). package.json v koreni je len kvôli závislosti @vercel/blob.
   Premenné prostredia vo Verceli: UCITEL_HESLO (povinné, aspoň 8 znakov), KOD_ODOVZDANIA (nepovinné - kód, ktorý študenti zadajú), ODOVZDAVANIE=0 (zatvorí odovzdávanie), BLOB_ACCESS=public (len ak je store verejný). Po zmene premennej treba Redeploy.
 - ucitel.html     stránka vyučujúceho: po hesle načíta odovzdané riešenia, s kľúčom z disku ich vyhodnotí (riadky PP/OP, polia priznania), export hodnotenia do XLSX a všetkých súborov do ZIP; vie vyhodnotiť aj XLSX + XML zaslané e-mailom. Zdroj je v ucitel-src/ (node build_ucitel.mjs).
